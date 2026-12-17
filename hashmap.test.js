@@ -64,18 +64,18 @@ describe('Basic hashmap entry functions', () => {
 
   test('Length correctly counts a populated hashmap', () => {
     const hashMapTest = new HashMap();
-    hashMapTest.set('apple', 'red')
-    hashMapTest.set('banana', 'yellow')
-    hashMapTest.set('carrot', 'orange')
-    hashMapTest.set('dog', 'brown')
-    hashMapTest.set('elephant', 'gray')
-    hashMapTest.set('frog', 'green')
-    hashMapTest.set('grape', 'purple')
-    hashMapTest.set('hat', 'black')
-    hashMapTest.set('ice cream', 'white')
-    hashMapTest.set('jacket', 'blue')
-    hashMapTest.set('kite', 'pink')
-    hashMapTest.set('lion', 'golden')
+    hashMapTest.set('apple', 'red');
+    hashMapTest.set('banana', 'yellow');
+    hashMapTest.set('carrot', 'orange');
+    hashMapTest.set('dog', 'brown');
+    hashMapTest.set('elephant', 'gray');
+    hashMapTest.set('frog', 'green');
+    hashMapTest.set('grape', 'purple');
+    hashMapTest.set('hat', 'black');
+    hashMapTest.set('ice cream', 'white');
+    hashMapTest.set('jacket', 'blue');
+    hashMapTest.set('kite', 'pink');
+    hashMapTest.set('lion', 'golden');
 
     expect(hashMapTest.length()).toBe(12);
   });
@@ -90,3 +90,83 @@ describe('Basic hashmap entry functions', () => {
 
 });
 
+describe('Hashmap spanning methods', () => {
+  test('Clear all entries', () => {
+    const hashMapTest = new HashMap();
+    hashMapTest.set('apple', 'red');
+    hashMapTest.set('banana', 'yellow');
+    hashMapTest.set('carrot', 'orange');
+    hashMapTest.set('dog', 'brown');
+    hashMapTest.set('elephant', 'gray');
+    hashMapTest.set('frog', 'green');
+    expect(hashMapTest.length()).toBe(6);
+
+    hashMapTest.clear();
+    expect(hashMapTest.length()).toBe(0);
+  });
+
+  test('Get all keys', () => {
+    const hashMapTest = new HashMap();
+    hashMapTest.set('apple', 'red');
+    hashMapTest.set('banana', 'yellow');
+    hashMapTest.set('elephant', 'gray');
+    hashMapTest.set('owl', 'speckled');
+
+    expect(hashMapTest.keys().sort()).toEqual(['apple', 'banana', 'elephant', 'owl']);
+  });
+
+  test('Get all values', () => {
+    const hashMapTest = new HashMap();
+    hashMapTest.set('apple', 'red');
+    hashMapTest.set('banana', 'yellow');
+    hashMapTest.set('elephant', 'gray');
+    hashMapTest.set('owl', 'speckled');
+
+    expect(hashMapTest.values().sort()).toEqual(['gray', 'red', 'speckled', 'yellow']);
+  });
+
+  test('Get all entries', () => {
+    const hashMapTest = new HashMap();
+    hashMapTest.set('apple', 'red');
+    hashMapTest.set('banana', 'yellow');
+    hashMapTest.set('elephant', 'gray');
+    hashMapTest.set('owl', 'speckled');
+
+    expect(hashMapTest.entries().sort()).toEqual([['apple', 'red'], ['banana', 'yellow'], ['elephant', 'gray'], ['owl', 'speckled']]);
+  });
+
+});
+
+describe('Capacity growing', () => {
+  test('Exceeding load factor doubles capacity', () => {
+    const hashMapTest = new HashMap();
+    hashMapTest.set('apple', 'red');
+    hashMapTest.set('banana', 'yellow');
+    hashMapTest.set('carrot', 'orange');
+    hashMapTest.set('dog', 'brown');
+    hashMapTest.set('elephant', 'grey');
+    hashMapTest.set('frog', 'green');
+    hashMapTest.set('grape', 'purple');
+    hashMapTest.set('hat', 'black');
+    hashMapTest.set('ice cream', 'white');
+    hashMapTest.set('jacket', 'blue');
+    hashMapTest.set('kite', 'pink');
+    hashMapTest.set('lion', 'golden');
+
+    expect(hashMapTest.capacity).toBe(16);
+
+    // Overwrite
+    hashMapTest.set('hat', 'straw');
+    expect(hashMapTest.capacity).toBe(16);
+
+    hashMapTest.set('moon', 'silver');
+    expect(hashMapTest.capacity).toBe(32);
+    expect(hashMapTest.entries().sort()).toEqual([['apple', 'red'], ['banana', 'yellow'], 
+      ['carrot', 'orange'], ['dog', 'brown'], ['elephant', 'grey'], ['frog', 'green'],
+      ['grape', 'purple'], ['hat', 'straw'], ['ice cream', 'white'], ['jacket', 'blue'],
+      ['kite', 'pink'], ['lion', 'golden'], ['moon', 'silver']
+    ]);
+
+  });
+
+});

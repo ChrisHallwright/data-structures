@@ -26,6 +26,21 @@ export class HashMap {
     return this.buckets[bucketNo];
   }
 
+  #expandCapacity() {
+    const entries = this.entries();
+    this.clear();
+    this.capacity *= 2;
+    this.buckets = Array(this.capacity);
+    for (let i = 0; i < this.capacity; i++) {
+      this.buckets[i] = new LinkedList(i);
+    }
+    entries.forEach(entry => {
+      const k = entry[0];
+      const v = entry[1];
+      this.#bucketFor(k).append([k, v]);
+    });
+  }
+
   set(key, value) {
     const bucket = this.#bucketFor(key);
     let found = false, keyVal;
@@ -38,6 +53,10 @@ export class HashMap {
       }
     }
     if (!found) {
+      // Expand capacity if append will exceed load factor
+      if (this.length() + 1 > this.capacity * this.loadFactor) {
+        this.#expandCapacity();
+      }
       this.#bucketFor(key).append([key, value]);
     }
   }
@@ -86,5 +105,47 @@ export class HashMap {
     return this.buckets.reduce((accum, bucket) => {
       return accum + bucket.size();
     }, 0);
+  }
+
+  clear() {
+    for (i = 0; i < this.capacity; i++) {
+      const bucket = this.buckets[i];
+      for (j = 0; j < bucket.size(); j++) {
+        bucket.removeAt(j);
+      }
+    }
+  }
+
+  keys() {
+    let rslt = [];
+    for (i = 0; i < this.capacity; i++) {
+      const bucket = this.buckets[i];
+      for (j = 0; j < bucket.size(); j++) {
+        rslt.push(bucket.at(j).value[0]);
+      }
+    }
+    return rslt;
+  }
+
+  values() {
+    let rslt = [];
+    for (i = 0; i < this.capacity; i++) {
+      const bucket = this.buckets[i];
+      for (j = 0; j < bucket.size(); j++) {
+        rslt.push(bucket.at(j).value[1]);
+      }
+    }
+    return rslt;
+  }
+
+  entries() {
+    let rslt = [];
+    for (i = 0; i < this.capacity; i++) {
+      const bucket = this.buckets[i];
+      for (j = 0; j < bucket.size(); j++) {
+        rslt.push(bucket.at(j).value);
+      }
+    }
+    return rslt;
   }
 }
