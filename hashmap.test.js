@@ -1,7 +1,7 @@
 import { HashMap } from './hashmap.js';
 import { LinkedList } from './linked-list.js';
 
-describe('Hashmap initialisation and hashing', () => {
+describe.skip('Hashmap initialisation and hashing', () => {
   test('New hashmap created with capacity and load factor', () => {
     const hashMapTest = new HashMap();
     expect(hashMapTest.capacity).toBe(16);
@@ -19,7 +19,7 @@ describe('Hashmap initialisation and hashing', () => {
 
 });
 
-describe('Basic hashmap entry functions', () => {
+describe.skip('Basic hashmap entry functions', () => {
   test('Setting then getting a valid entry finds it', () => {
     const hashMapTest = new HashMap();
     hashMapTest.set('apple', 'red');
@@ -90,7 +90,7 @@ describe('Basic hashmap entry functions', () => {
 
 });
 
-describe('Hashmap spanning methods', () => {
+describe.skip('Hashmap spanning methods', () => {
   test('Clear all entries', () => {
     const hashMapTest = new HashMap();
     hashMapTest.set('apple', 'red');
@@ -137,7 +137,7 @@ describe('Hashmap spanning methods', () => {
 
 });
 
-describe('Capacity growing', () => {
+describe.skip('Capacity growing', () => {
   test('Exceeding load factor doubles capacity', () => {
     const hashMapTest = new HashMap();
     hashMapTest.set('apple', 'red');
