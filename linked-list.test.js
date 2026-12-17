@@ -14,7 +14,7 @@ describe.skip('Linked list setup', () => {
 
   test('New list has undefined-pointing head node', () => {
     const linkedList = new LinkedList('exercises');
-    expect(linkedList.headNode).toBe(undefined);
+    expect(linkedList.head()).toBe(undefined);
   });
 
 });
@@ -24,27 +24,27 @@ describe.skip('Simple methods', () => {
   test('Appending a first node changes the head node to point to it', () => {
     const linkedList = new LinkedList('exercises');
     linkedList.append('first');
-    expect(linkedList.headNode.value).toBe('first');
+    expect(linkedList.head().value).toBe('first');
   });
 
   test('Appending a second node changes the first node to point to it', () => {
     const linkedList = new LinkedList('exercises');
     linkedList.append('first');
     linkedList.append('second');
-    expect(linkedList.headNode.nextNode.value).toBe('second');
+    expect(linkedList.head().nextNode.value).toBe('second');
   });
 
   test('Prepending to an empty list gives a node with null nextNode', () => {
     const linkedList = new LinkedList('exercises');
     linkedList.prepend('pos 1');
-    expect(linkedList.headNode.nextNode).toBe(null);
+    expect(linkedList.head().nextNode).toBe(null);
   });
 
   test('Prepending to a non-empty list gives a node with nextNode of the prior first node', () => {
     const linkedList = new LinkedList('exercises');
     linkedList.append('first');
     linkedList.prepend('pos 1');
-    expect(linkedList.headNode.nextNode.value).toBe('first');
+    expect(linkedList.head().nextNode.value).toBe('first');
   });
 
   test('Size of an empty list is 0', () => {
@@ -57,16 +57,16 @@ describe.skip('Simple methods', () => {
     linkedList.prepend('first');
     linkedList.append('second');
     expect(linkedList.size()).toBe(2);
-    expect(linkedList.headNode.value).toBe('first');
+    expect(linkedList.head().value).toBe('first');
   });
 
-  test('head function is the same as head node property', () => {
+  test('Prepend twice inserts last one at head', () => {
     const linkedList = new LinkedList('exercises');
     expect(linkedList.head()).toBe(undefined);
     linkedList.prepend('old first');
     linkedList.prepend('new first');
     expect(linkedList.size()).toBe(2);
-    expect(linkedList.head()).toBe(linkedList.headNode);
+    expect(linkedList.head().value).toBe('new first');
   });
 
   test('Pop returns the first value or undefined if empty', () => {
@@ -82,8 +82,8 @@ describe.skip('Simple methods', () => {
     const linkedList = new LinkedList('exercises');
     linkedList.append('first');
     linkedList.pop();
-    expect(linkedList.headNode).toBe(undefined);
-    expect(linkedList.tailNode).toBe(undefined);
+    expect(linkedList.head()).toBe(undefined);
+    expect(linkedList.tail()).toBe(undefined);
   });
 
 });
@@ -215,7 +215,7 @@ describe.skip('Extra credit tests - insert at, and remove at', () => {
     const linkedList = new LinkedList('exercises');
     linkedList.append(1);
     linkedList.removeAt(0);
-    expect(linkedList.headNode).toBe(undefined);
+    expect(linkedList.head()).toBe(undefined);
   });
 
   test('removeAt last index', () => {
