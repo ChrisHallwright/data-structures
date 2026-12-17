@@ -11,43 +11,80 @@ export class HashMap {
     }
   }
 
-  hash(key) {
+  #hash(key) {
     let hashCode = 0;
-
     const primeNumber = 31;
     for (let i = 0; i < key.length; i++) {
       hashCode = primeNumber * hashCode + key.charCodeAt(i);
       hashCode = hashCode % this.capacity;
     }
-
     return hashCode;
   }
 
+  #bucketFor(key) {
+    const bucketNo = this.#hash(key);
+    return this.buckets[bucketNo];
+  }
+
   set(key, value) {
-    const ndx = this.hash(key);
-    this.buckets[ndx].append([key, value]);
-  }
-
-  get(key) {
-    const ndx = this.hash(key);
-    const bucket = this.buckets[ndx];
-    return bucket.contains(key) ? bucket[key] : undefined;
-  }
-
-  has(key) {
-    const ndx = this.hash(key);
-    const bucket = this.buckets[ndx];
-    return bucket ? true : false;
-  }
-
-  remove(key) {
-    if (this.has(key)) {
-      const ndx = this.hash(key);
-      this.buckets[ndx] = undefined;
-      return true;
-    } else {
-      return false;
+    const bucket = this.#bucketFor(key);
+    let found = false, keyVal;
+    for (let i = 0; i < bucket.size(); i++) {
+      keyVal = bucket.at(i).value;
+      if (String(keyVal[0]) === String(key)) {
+        found = true;
+        bucket.at(i).value[1] = value;
+        break;
+      }
+    }
+    if (!found) {
+      this.#bucketFor(key).append([key, value]);
     }
   }
 
+  get(key) {
+    const bucket = this.#bucketFor(key);
+    let found = false, keyVal;
+    for (let i = 0; i < bucket.size(); i++) {
+      keyVal = bucket.at(i).value;
+      if (String(keyVal[0]) === String(key)) {
+        found = true;
+        break;
+      }
+    }
+    return found ? keyVal[1] : undefined;
+  }
+
+  has(key) {
+    const bucket = this.#bucketFor(key);
+    let found = false, keyVal;
+    for (let i = 0; i < bucket.size(); i++) {
+      keyVal = bucket.at(i).value;
+      if (String(keyVal[0]) === String(key)) {
+        found = true;
+        break;
+      }
+    }
+    return found;
+  }
+
+  remove(key) {
+    const bucket = this.#bucketFor(key);
+    let found = false, keyVal;
+    for (let i = 0; i < bucket.size(); i++) {
+      keyVal = bucket.at(i).value;
+      if (String(keyVal[0]) === String(key)) {
+        bucket.removeAt(i);
+        found = true;
+        break;
+      }
+    }
+    return found;
+  }
+
+  length() {
+    return this.buckets.reduce((accum, bucket) => {
+      return accum + bucket.size();
+    }, 0);
+  }
 }

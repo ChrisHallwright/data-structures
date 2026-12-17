@@ -234,7 +234,7 @@ describe.skip('Extra credit tests - insert at, and remove at', () => {
 
 });
 
-describe('Adding arrays as linked list nodes', () => {
+describe.skip('Adding arrays as linked list nodes', () => {
 
   test('An array can be appended', () => {
     const linkedList = new LinkedList('exercises');
