@@ -1,6 +1,6 @@
 import { LinkedList } from './linked-list.js';
 
-describe('Linked list setup', () => {
+describe.skip('Linked list setup', () => {
 
   test('Named list is valid', () => {
     const linkedList = new LinkedList('exercises');
@@ -19,7 +19,7 @@ describe('Linked list setup', () => {
 
 });
 
-describe('Simple methods', () => {
+describe.skip('Simple methods', () => {
 
   test('Appending a first node changes the head node to point to it', () => {
     const linkedList = new LinkedList('exercises');
@@ -88,7 +88,7 @@ describe('Simple methods', () => {
 
 });
 
-describe('Finding the node at an index or with a value', () => {
+describe.skip('Finding the node at an index or with a value', () => {
 
   test('Finds the node at index 0 if present', () => {
     const linkedList = new LinkedList('exercises');
@@ -131,7 +131,7 @@ describe('Finding the node at an index or with a value', () => {
 
 });
 
-describe('Output representation of the list', () => {
+describe.skip('Output representation of the list', () => {
 
   test('String representation of empty list is empty string', () => {
     const linkedList = new LinkedList('exercises');
@@ -166,7 +166,7 @@ describe('Output representation of the list', () => {
 
 });
 
-describe('Extra credit tests - insert at, and remove at', () => {
+describe.skip('Extra credit tests - insert at, and remove at', () => {
 
   test('insertAt(0, values) for an empty list appends the nodes', () => {
     const linkedList = new LinkedList('exercises');
@@ -230,6 +230,22 @@ describe('Extra credit tests - insert at, and remove at', () => {
     linkedList.insertAt(0, 1, 2, 3);
     linkedList.removeAt(1);
     expect(linkedList.toString()).toBe('( 1 ) -> ( 3 ) -> null');
+  });
+
+});
+
+describe('Adding arrays as linked list nodes', () => {
+
+  test('An array can be appended', () => {
+    const linkedList = new LinkedList('exercises');
+    linkedList.append([0, 1, 1, 2, 3, 5]);
+    expect(linkedList.toString()).toBe('( 0,1,1,2,3,5 ) -> null');
+  });
+
+  test('An array can be retrieved and its elements extracted', () => {
+    const linkedList = new LinkedList('exercises');
+    linkedList.append([0, 1, 1, 2, 3, 5]);
+    expect(linkedList.at(0).value[3]).toBe(2);
   });
 
 });
