@@ -25,7 +25,7 @@ export class HashMap {
 
   set(key, value) {
     const ndx = this.hash(key);
-    this.buckets[ndx].append({ [key]: value });
+    this.buckets[ndx].append([key, value]);
   }
 
   get(key) {

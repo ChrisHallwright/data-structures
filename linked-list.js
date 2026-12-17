@@ -83,10 +83,10 @@ export class LinkedList {
       return false;
     } else {
       let node = this.headNode;
-      while (node.value !== value && node.nextNode != null) {
+      while (String(node.value) !== String(value) && node.nextNode != null) {
         node = node.nextNode;
       }
-      if (node.value === value) {
+      if (String(node.value) === String(value)) {
         return true;
       } else {
         return false;
@@ -100,11 +100,11 @@ export class LinkedList {
     } else {
       let node = this.headNode;
       let index = 0;
-      while (node.value !== value && node.nextNode != null) {
+      while (String(node.value) !== String(value) && node.nextNode != null) {
         node = node.nextNode;
         index++;
       }
-      if (node.value === value) {
+      if (String(node.value) === String(value)) {
         return index;
       } else {
         return -1;
