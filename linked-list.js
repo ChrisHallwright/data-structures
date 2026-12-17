@@ -1,43 +1,46 @@
 export class LinkedList {
 
+  #headNode;
+  #tailNode;
+
   constructor(name) {
     this.name = name;
-    this.headNode = undefined;
+    this.#headNode = undefined;
     // Added tailNode to save O(n) complexity on append and tail functions
-    this.tailNode = undefined;
+    this.#tailNode = undefined;
   }
 
   tail() {
-    return this.tailNode;
+    return this.#tailNode;
   }
 
   head() {
-    return this.headNode;
+    return this.#headNode;
   }
 
   append(value) {
     const node = new Node(value);
     const tailNode = this.tail();
-    tailNode ? tailNode.nextNode = node : this.headNode = node;
-    this.tailNode = node;
+    tailNode ? tailNode.nextNode = node : this.#headNode = node;
+    this.#tailNode = node;
     return node;
   }
 
   prepend(value) {
     const node = new Node(value);
-    if (this.headNode) {
-      node.nextNode = this.headNode;
+    if (this.#headNode) {
+      node.nextNode = this.#headNode;
     } else {
-      this.tailNode = node;
+      this.#tailNode = node;
     }
-    this.headNode = node;
+    this.#headNode = node;
     return node;
   }
 
   size() {
     let count = 0;
-    if (this.headNode) {
-      let node = this.headNode;
+    if (this.#headNode) {
+      let node = this.#headNode;
       count++;
       while (node.nextNode != null) {
         node = node.nextNode;
@@ -48,11 +51,11 @@ export class LinkedList {
   }
 
   at(index) {
-    if (!this.headNode) {
+    if (!this.#headNode) {
       return undefined;
     } else {
       let count = 0;
-      let node = this.headNode;
+      let node = this.#headNode;
       while (count != index && node.nextNode != null) {
         node = node.nextNode;
         count++;
@@ -66,23 +69,23 @@ export class LinkedList {
   }
 
   pop() {
-    const node = this.headNode;
+    const node = this.#headNode;
     if (!node) {
       return undefined;
     }
-    this.headNode = node.nextNode;
-    if (!this.headNode) {
-      this.headNode = undefined;
-      this.tailNode = undefined;
+    this.#headNode = node.nextNode;
+    if (!this.#headNode) {
+      this.#headNode = undefined;
+      this.#tailNode = undefined;
     }
     return node;
   }
 
   contains(value) {
-    if (!this.headNode) {
+    if (!this.#headNode) {
       return false;
     } else {
-      let node = this.headNode;
+      let node = this.#headNode;
       while (String(node.value) !== String(value) && node.nextNode != null) {
         node = node.nextNode;
       }
@@ -95,10 +98,10 @@ export class LinkedList {
   }
 
   findIndex(value) {
-    if (!this.headNode) {
+    if (!this.#headNode) {
       return -1;
     } else {
-      let node = this.headNode;
+      let node = this.#headNode;
       let index = 0;
       while (String(node.value) !== String(value) && node.nextNode != null) {
         node = node.nextNode;
@@ -114,10 +117,10 @@ export class LinkedList {
 
 
   toString() {
-    if (!this.headNode) {
+    if (!this.#headNode) {
       return '';
     } else {
-      let node = this.headNode;
+      let node = this.#headNode;
       let rslt = `( ${node.value} )`;
       while (node.nextNode != null) {
         node = node.nextNode;
@@ -145,11 +148,11 @@ export class LinkedList {
     if (index < listSize) {
       newNodes[values.length - 1].nextNode = this.at(index);
     } else { // Set new tail
-      this.tailNode = newNodes[values.length - 1];
+      this.#tailNode = newNodes[values.length - 1];
     }
     //Finally link into the start of the new nodes
     if (index === 0) {
-      this.headNode = newNodes[0];
+      this.#headNode = newNodes[0];
     } else {
       this.at(index - 1).nextNode = newNodes[0];
     }
@@ -162,15 +165,15 @@ export class LinkedList {
     }
     if (index === 0) {
       if (listSize === 1) {
-        this.headNode = undefined;
+        this.#headNode = undefined;
       } else {
-        this.headNode = this.at(1);
+        this.#headNode = this.at(1);
       }
     } else {
       const priorNode = this.at(index - 1);
       if (index === listSize - 1) {
         priorNode.nextNode = null;
-        this.tailNode = priorNode;
+        this.#tailNode = priorNode;
       } else {
         priorNode.nextNode = this.at(index + 1);
       }
