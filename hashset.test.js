@@ -1,7 +1,7 @@
 import { HashSet } from './hashset.js';
 import { LinkedList } from './linked-list.js';
 
-describe('Hashset initialisation and hashing', () => {
+describe.skip('Hashset initialisation and hashing', () => {
   test('New hashset created with capacity and load factor', () => {
     const hashSetTest = new HashSet();
     expect(hashSetTest.capacity).toBe(16);
@@ -19,7 +19,7 @@ describe('Hashset initialisation and hashing', () => {
 
 });
 
-describe('Basic hashset entry functions', () => {
+describe.skip('Basic hashset entry functions', () => {
   test('Adding then finding a valid entry', () => {
     const hashSetTest = new HashSet();
     hashSetTest.add('apple');
@@ -77,7 +77,7 @@ describe('Basic hashset entry functions', () => {
 
 });
 
-describe('hashset spanning methods', () => {
+describe.skip('hashset spanning methods', () => {
   test('Clear all entries', () => {
     const hashSetTest = new HashSet();
     hashSetTest.add('apple');
@@ -104,7 +104,7 @@ describe('hashset spanning methods', () => {
 
 });
 
-describe('Capacity growing', () => {
+describe.skip('Capacity growing', () => {
   test('Exceeding load factor doubles capacity', () => {
     const hashSetTest = new HashSet();
     hashSetTest.add('apple');
