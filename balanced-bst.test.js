@@ -39,11 +39,45 @@ describe('Balanced BST initialisation', () => {
     expect(tree.root.right.data).toBe(198);
   });
 
-  test.only('Multi-element numeric array with duplicates returns correct inclusions and size', () => {
+  test('Multi-element numeric array with duplicates returns correct inclusions and size', () => {
     const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
     expect(tree.includes(67)).toBe(true);
     expect(tree.includes(267)).toBe(false);
     expect(tree.size()).toBe(11);
+  });
+
+  test('Insert element in tree if not yet present - empty starting tree case', () => {
+    const tree = new Tree([]);
+    tree.insert(37);
+    expect(tree.root.data).toBe(37);
+    expect(tree.root.left).toBe(null);
+    expect(tree.root.right).toBe(null);
+  });
+
+  test('Insert into populated tree can be located', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    tree.insert(323);
+    expect(tree.includes(323)).toBe(true);
+    expect(tree.size()).toBe(12);
+  });
+
+  test('Insert existing element into populated tree does nothing', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    tree.insert(23);
+    expect(tree.size()).toBe(11);
+  });
+
+  test('Insert string into populated numeric tree throws error', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    expect(() => {
+      tree.insert('twenty')
+    }).toThrow(TypeError);
+  });
+
+  test.only('Deleting existing element from populated tree removes it ok', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    tree.deleteItem(23);
+    expect(tree.size()).toBe(10);
   });
 
 });

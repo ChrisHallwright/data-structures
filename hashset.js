@@ -102,9 +102,9 @@ export class HashSet {
 
   entries() {
     let rslt = [];
-    for (i = 0; i < this.capacity; i++) {
+    for (let i = 0; i < this.capacity; i++) {
       const bucket = this.buckets[i];
-      for (j = 0; j < bucket.size(); j++) {
+      for (let j = 0; j < bucket.size(); j++) {
         rslt.push(bucket.at(j).value);
       }
     }

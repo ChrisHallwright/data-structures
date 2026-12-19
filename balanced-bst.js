@@ -17,15 +17,19 @@ export class Node {
 }
 export class Tree {
 
+  #isNumeric = false;
+
   constructor(array) {
     // Remove duplicates using hash set
     let hs = new HashSet();
     array.forEach(element => hs.add(element));
     array = hs.entries();
 
+    this.#isNumeric = array.every((element) => typeof element === 'number');
+
     // Sort
     array.sort((a, b) => {
-      if (typeof a === 'number' && typeof b === 'number') {
+      if (this.#isNumeric) {
         return a - b;
       } else {
         return String(b) > String(a) ? -1 : 1;
@@ -46,10 +50,6 @@ export class Tree {
     return node;
   }
 
-  logTree() {
-    prettyPrint(this.root);
-  }
-
   includes(value) {
     let node = this.root;
     while (node !== null) {
@@ -59,20 +59,69 @@ export class Tree {
     return false;
   }
 
-  inorder(node = this.root, result = []) {
+  inOrder(node = this.root, result = []) {
     if (!node) return result;
-    this.inorder(node.left, result);
+    this.inOrder(node.left, result);
     result.push(node.data);
-    this.inorder(node.right, result);
+    this.inOrder(node.right, result);
     return result;
   }
 
   size() {
-    return this.inorder().length;
+    return this.inOrder().length;
+  }
+
+  insert(value) {
+    if (this.#isNumeric && typeof value !== 'number') {
+      throw TypeError(`This is a numeric data set; you inserted '${value}'`);
+    }
+    const newNode = new Node(value);
+    if (!this.root) {
+      this.root = newNode;
+    } else {
+      this.#insertNode(this.root, newNode)
+    }
+  }
+
+  #insertNode(node, newNode) {
+    if (newNode.data < node.data) {
+      node.left ? this.#insertNode(node.left, newNode) : node.left = newNode;
+    } else if (newNode.data > node.data) {
+      node.right ? this.#insertNode(node.right, newNode) : node.right = newNode;
+    }
+  }
+
+  deleteItem(node = this.root, value) {
+    if (node === null) {
+      return;
+    }
+    if (node.data > value) {
+      node.left = deleteItem(node.left, value)
+    } else if (node.data < value) {
+      node.right = deleteItem(node.right, value)
+    } else {
+      if (node.left === null) {
+        return node.right;
+      } else if (node.right === null) {
+        return node.left;
+      } else {
+        const successorValue = this.#getSucc(node.right);
+        node.data = successorValue;
+        this.deleteItem(node.right, successorValue);
+      }
+    }
+    return node;
+  }
+
+  #getSucc(currNode) {
+    while (currNode.left !== null) {
+      currNode = currNode.left;
+    }
+    return currNode.data;
   }
 }
 
-function prettyPrint(node, prefix = '', isLeft = true) {
+export function prettyPrint(node, prefix = '', isLeft = true) {
   if (node === null || node === undefined) {
     return;
   }
