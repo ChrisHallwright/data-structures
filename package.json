@@ -1,17 +1,30 @@
 {
   "name": "data-structures",
   "version": "1.0.0",
-  "description": "",
+  "description": "Code as part of the Odin project for:   linked lists,   hash maps,    hash sets, and   balanced binary search trees",
   "main": "index.js",
   "scripts": {
     "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChrisHallwright/data-structures.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
+  "bugs": {
+    "url": "https://github.com/ChrisHallwright/data-structures/issues"
+  },
+  "homepage": "https://github.com/ChrisHallwright/data-structures#readme",
   "devDependencies": {
-    "@babel/preset-env": "^7.29.17",
-    "jest": "^30.5.2"
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "webpack": "^5.114.1",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1"
   }
 }
