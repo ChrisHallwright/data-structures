@@ -118,7 +118,7 @@ describe('BST traversal', () => {
       expect(tree.levelOrderForEach(el => el * 2)).toEqual([4 * 2, 1 * 2, 8 * 2, 3 * 2, 7 * 2, 23 * 2]);
   });
 
-  test.only('Level order traversal for one level returns single data element', () => {
+  test('Level order traversal for one level returns single data element', () => {
     const tree = new Tree([3]);
       expect(tree.levelOrderForEach(el => el * 2)).toEqual([6]);
   });

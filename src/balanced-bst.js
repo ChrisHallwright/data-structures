@@ -124,8 +124,7 @@ export class Tree {
     return currNode;
   }
 
-  levelOrderTraverseIterative(nodeArr) {
-    let travOrderData = []
+  #levelOrderTraverseIterative(nodeArr, travOrderData) {
     if (nodeArr.length === 0) { return travOrderData }
     while (nodeArr.some(el => !!el)) {
       let nextLevelNodeArr = [];
@@ -136,13 +135,12 @@ export class Tree {
       })
       nodeArr = nextLevelNodeArr.filter(el => !!el);
     }
-    return travOrderData;
   }
 
   // Recursive version
-  levelOrderTraverse(nodeArr, travOrderData = []) {
+  #levelOrderTraverse(nodeArr, travOrderData) {
     if (nodeArr.length === 0 || nodeArr.every(el => !el)) {
-      return travOrderData;
+      return;
     }
     let nextLevelNodeArr = [];
     nodeArr.forEach(naEl => {
@@ -152,12 +150,13 @@ export class Tree {
         nextLevelNodeArr.push(naEl.right);
       }
     })
-    this.levelOrderTraverse(nextLevelNodeArr.filter(el => !!el), travOrderData);
+    this.#levelOrderTraverse(nextLevelNodeArr.filter(el => !!el), travOrderData);
   }
 
   levelOrderForEach(callback) {
-    let array = this.levelOrderTraverse([this.root]);
-    return array.map(callback);
+    let travOrderData = []
+    this.#levelOrderTraverse([this.root], travOrderData);
+    return travOrderData.map(callback);
   }
 }
 
