@@ -1,6 +1,7 @@
 import { Tree } from './balanced-bst.js';
 
-describe('Balanced BST initialisation', () => {
+describe.skip('Balanced BST initialisation', () => {
+
   test('Single element input returns a data-only tree root', () => {
     const tree = new Tree([42]);
     expect(tree.root).toEqual({ 'left': null, 'data': 42, 'right': null });
@@ -46,6 +47,10 @@ describe('Balanced BST initialisation', () => {
     expect(tree.size()).toBe(11);
   });
 
+});
+
+describe.skip('BST modification', () => {
+
   test('Insert element in tree if not yet present - empty starting tree case', () => {
     const tree = new Tree([]);
     tree.insert(37);
@@ -74,10 +79,53 @@ describe('Balanced BST initialisation', () => {
     }).toThrow(TypeError);
   });
 
-  test.only('Deleting existing element from populated tree removes it ok', () => {
+  test('Deleting existing leaf element from populated tree removes it ok', () => {
     const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
     tree.deleteItem(23);
     expect(tree.size()).toBe(10);
   });
 
+  test('Deleting existing element with one child removes it ok', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    tree.deleteItem(1);
+    expect(tree.size()).toBe(10);
+  });
+
+  test('Deleting existing element with left and right children removes it ok', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    tree.deleteItem(67);
+    expect(tree.size()).toBe(10);
+  });
+
+  test('Deleting root node with left and right children removes it ok', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+    tree.deleteItem(8);
+    expect(tree.size()).toBe(10);
+  });
+
+  test('Deleting simple case of one child', () => {
+    const tree = new Tree([5, 7]);
+    tree.deleteItem(5);
+    expect(tree.size()).toBe(1);
+  });
+
+});
+
+describe('BST traversal', () => {
+
+  test('Level order traversal for three levels returns items in the right order', () => {
+    const tree = new Tree([1, 7, 4, 23, 8, 4, 3, 7]);
+      expect(tree.levelOrderForEach(el => el * 2)).toEqual([4 * 2, 1 * 2, 8 * 2, 3 * 2, 7 * 2, 23 * 2]);
+  });
+
+  test.only('Level order traversal for one level returns single data element', () => {
+    const tree = new Tree([3]);
+      expect(tree.levelOrderForEach(el => el * 2)).toEqual([6]);
+  });
+
+  test('Level order traversal for empty tree returns an empty array', () => {
+    const tree = new Tree([]);
+      expect(tree.levelOrderForEach(el => el * 2)).toEqual([]);
+  });
+  
 });

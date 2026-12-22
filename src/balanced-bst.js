@@ -91,33 +91,73 @@ export class Tree {
     }
   }
 
-  deleteItem(node = this.root, value) {
+  deleteItem(value) {
+    this.root = this.#deleteNode(this.root, value);
+  }
+
+  #deleteNode(node, value) {
     if (node === null) {
       return;
     }
     if (node.data > value) {
-      node.left = deleteItem(node.left, value)
+      node.left = this.#deleteNode(node.left, value)
     } else if (node.data < value) {
-      node.right = deleteItem(node.right, value)
+      node.right = this.#deleteNode(node.right, value)
     } else {
       if (node.left === null) {
         return node.right;
       } else if (node.right === null) {
         return node.left;
       } else {
-        const successorValue = this.#getSucc(node.right);
-        node.data = successorValue;
-        this.deleteItem(node.right, successorValue);
+        const succNode = this.successor(node.right);
+        node.data = succNode.data;
+        node.right = this.#deleteNode(node.right, succNode.data);
       }
     }
     return node;
   }
 
-  #getSucc(currNode) {
+  successor(currNode) {
     while (currNode.left !== null) {
       currNode = currNode.left;
     }
-    return currNode.data;
+    return currNode;
+  }
+
+  levelOrderTraverseIterative(nodeArr) {
+    let travOrderData = []
+    if (nodeArr.length === 0) { return travOrderData }
+    while (nodeArr.some(el => !!el)) {
+      let nextLevelNodeArr = [];
+      nodeArr.forEach(naEl => {
+        travOrderData.push(naEl.data);
+        nextLevelNodeArr.push(naEl.left);
+        nextLevelNodeArr.push(naEl.right);
+      })
+      nodeArr = nextLevelNodeArr.filter(el => !!el);
+    }
+    return travOrderData;
+  }
+
+  // Recursive version
+  levelOrderTraverse(nodeArr, travOrderData = []) {
+    if (nodeArr.length === 0 || nodeArr.every(el => !el)) {
+      return travOrderData;
+    }
+    let nextLevelNodeArr = [];
+    nodeArr.forEach(naEl => {
+      if (naEl) {
+        travOrderData.push(naEl.data);
+        nextLevelNodeArr.push(naEl.left);
+        nextLevelNodeArr.push(naEl.right);
+      }
+    })
+    this.levelOrderTraverse(nextLevelNodeArr.filter(el => !!el), travOrderData);
+  }
+
+  levelOrderForEach(callback) {
+    let array = this.levelOrderTraverse([this.root]);
+    return array.map(callback);
   }
 }
 
