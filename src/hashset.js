@@ -92,9 +92,9 @@ export class HashSet {
   }
 
   clear() {
-    for (i = 0; i < this.capacity; i++) {
+    for (let i = 0; i < this.capacity; i++) {
       const bucket = this.buckets[i];
-      for (j = 0; j < bucket.size(); j++) {
+      for (let j = 0; j < bucket.size(); j++) {
         bucket.removeAt(j);
       }
     }

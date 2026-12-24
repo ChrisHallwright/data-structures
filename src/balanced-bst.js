@@ -67,6 +67,22 @@ export class Tree {
     return result;
   }
 
+  preOrder(node = this.root, result = []) {
+    if (!node) return result;
+    result.push(node.data);
+    this.preOrder(node.left, result);
+    this.preOrder(node.right, result);
+    return result;
+  }
+
+  postOrder(node = this.root, result = []) {
+    if (!node) return result;
+    this.postOrder(node.left, result);
+    this.postOrder(node.right, result);
+    result.push(node.data);
+    return result;
+  }
+
   size() {
     return this.inOrder().length;
   }
@@ -137,7 +153,7 @@ export class Tree {
     }
   }
 
-  // Recursive version
+  // Recursive version of level order traversal
   #levelOrderTraverse(nodeArr, travOrderData) {
     if (nodeArr.length === 0 || nodeArr.every(el => !el)) {
       return;
@@ -157,6 +173,70 @@ export class Tree {
     let travOrderData = []
     this.#levelOrderTraverse([this.root], travOrderData);
     return travOrderData.map(callback);
+  }
+
+  inOrderForEach(callback) {
+    return this.inOrder().map(callback);
+  }
+
+  preOrderForEach(callback) {
+    return this.preOrder().map(callback);
+  }
+
+  postOrderForEach(callback) {
+    return this.postOrder().map(callback);
+  }
+
+  #nodeFor(value) {
+    let node = this.root;
+    while (node !== null) {
+      if (value === node.data) return node;
+      node = value < node.data ? node.left : node.right;
+    }
+    return undefined;
+  }
+
+  height(value) {
+    const node = this.#nodeFor(value);
+    if (!node) {
+      return undefined;
+    }
+    return this.#heightCount(node);
+  }
+
+  #heightCount(node) {
+    if (node === null) { return -1 }
+    return 1 + Math.max(
+      this.#heightCount(node.left),
+      this.#heightCount(node.right)
+    );
+  }
+
+  depth(value, node = this.root, result = 0) {
+    if (node == null) return undefined;           // not found
+    if (node.data == value) return result;
+    const left = this.depth(value, node.left, result + 1);
+    if (left !== undefined) return left;
+    return this.depth(value, node.right, result + 1);
+  }
+
+  isBalanced() {
+    return (this.#checkBalance(this.root) !== -1);
+  }
+
+  #checkBalance(node) {
+    if (node === null) return 0;
+    const leftHeight = this.#checkBalance(node.left);
+    if (leftHeight === -1) return -1;
+    rightHeight = this.#checkBalance(node.right);
+    if (rightHeight === -1) return -1;
+    if (Math.abs(leftHeight - rightHeight) > 1) return -1;
+    return Math.max(leftHeight, rightHeight) + 1;
+  }
+
+  rebalance() {
+    const array = this.inOrder();
+    this.root = this.#buildTree(array, 0, array.length - 1);    
   }
 }
 
