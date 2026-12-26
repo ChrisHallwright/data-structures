@@ -1,7 +1,12 @@
+* {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 input#numElements {
   width: 60px;
 }
 
-input#elements {
+input#elements,
+input#steps {
   width: 300px;
 }

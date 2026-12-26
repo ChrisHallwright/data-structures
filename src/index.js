@@ -1,4 +1,5 @@
 import { Tree, prettyPrint } from './balanced-bst.js';
+import { KnightMoves } from './knightmoves.js';
 
 const randomBtn = document.querySelector('#randomBtn');
 randomBtn.addEventListener('click', e => {
@@ -75,4 +76,16 @@ postOrderTraverseBtn.addEventListener('click', (e) => {
   console.log('');
   const postOrderArr = tree.postOrderForEach(el => el);
   console.log(postOrderArr);
+});
+
+const runKMBtn = document.querySelector('#runKM');
+runKMBtn.addEventListener('click', (e) => {
+  const board = new KnightMoves();
+  const fromVertex = [parseInt(document.querySelector('#kMFromX').value),
+  parseInt(document.querySelector('#kMFromY').value)];
+  const toVertex = [parseInt(document.querySelector('#kMToX').value),
+  parseInt(document.querySelector('#kMToY').value)];
+  const result = board.knightMoves(fromVertex, toVertex);
+  const steps = document.querySelector('#steps');
+  steps.value = String(result.map(s => ` [${s}]`)).trim();
 });
